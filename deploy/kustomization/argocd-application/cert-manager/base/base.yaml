@@ -13,7 +13,7 @@ spec:
   source:
     path: ''
     repoURL: 'https://charts.jetstack.io'
-    targetRevision: v1.9.1
+    targetRevision: v1.19.1
     chart: cert-manager
     helm:
       valueFiles:

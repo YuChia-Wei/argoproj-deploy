@@ -11,7 +11,7 @@ spec:
     namespace: prometheus
   source:
     repoURL: 'https://prometheus-community.github.io/helm-charts'
-    targetRevision: 15.10.4
+    targetRevision: 28.13.0
     helm:
       releaseName: prometheus
       valueFiles:

@@ -11,7 +11,7 @@ spec:
     namespace: elastic-system
   source:
     repoURL: 'https://helm.elastic.co'
-    targetRevision: 2.6.1
+    targetRevision: 2.16.1
     chart: eck-operator
     helm:
       # 由於 helm value 內預設有 override full name，所以這個設定應該是不需要的

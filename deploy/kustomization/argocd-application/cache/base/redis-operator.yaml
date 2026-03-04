@@ -11,7 +11,7 @@ spec:
     namespace: cache
   source:
     repoURL: 'https://ot-container-kit.github.io/helm-charts/'
-    targetRevision: 0.15.9
+    targetRevision: 0.23.0
     chart: redis-operator
     helm:
       releaseName: redis-operator

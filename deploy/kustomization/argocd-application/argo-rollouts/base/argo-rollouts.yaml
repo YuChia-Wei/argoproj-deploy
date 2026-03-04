@@ -14,10 +14,10 @@ spec:
     repoURL: >-
       https://github.com/YuChia-Wei/argoproj-deploy
     targetRevision: main
+    helm: default
   project: default
   syncPolicy:
     syncOptions:
       - PruneLast=true
       - RespectIgnoreDifferences=true
       - ApplyOutOfSyncOnly=true
-      - CreateNamespace=true
