@@ -16,6 +16,18 @@
 
 這兩個 metadata 主要是提供給早期版本的 istio 中所附帶的 kiali, Prometheus 等服務繪製網路流量圖使用，後續是否需要使用這兩個資訊用於流量管理則是要看組織是否有相關需求，這邊我依循我自己早期建立的規則，會持續保留相關標籤的建立。
 
+## 快速建立本機測試用 k8s
+
+可以參考 [此筆記](https://hackmd.io/@YuChia/run_argocd_in_k3d_with_istio)，利用 k3d 建立本機 k8s + istio 環境，並且利用本 repo 部署 argocd 進行測試。
+
+本 repo 的 istio gateway / visual service 中的 endpoint 設定為
+
+- argocd.local.vm
+- host.k3d.internal
+- host.docker.internal
+- gateway.docker.internal
+- kubernetes.docker.internal
+
 ## CICD Pipeline
 
 ![](./CI-CD%20Pipeline.jpg)
@@ -28,8 +40,8 @@
 
 | package name  | version | update date |
 |---------------|---------|-------------|
-| argocd        | 3.0.12  | 2025-08-01  |
-| argo-rollouts | 1.8.3   | 2025-08-01  |
+| argocd        | 3.3.2   | 2026-03-04  |
+| argo-rollouts | 1.8.4   | 2026-03-04  |
 
 ## ArgoCD Patch For Istio
 
@@ -42,9 +54,7 @@
 此定義檔主要增加 Kubernetes 的 Label 設定 (app, version)，讓 Istio 可正常存取
 為了方便以後的更新，有特別將各種不同類型的 patch 設定檔切割出來
 
-### 官方說明
-
-目前 (2025/08/01 - v3.0.12) 版本可以看到官方說明文件上已有 istio 相關的 ingress 設定說明
+目前 (2026/03/04 - v3.3.2) 版本可以看到官方說明文件上已有 istio 相關的 ingress 設定說明
 
 [argocd - ingress configuration](https://argo-cd.readthedocs.io/en/stable/operator-manual/ingress/#istio)
 
@@ -53,10 +63,10 @@
 1. download install yaml (option)
     * 指定版本
         ```bash=
-        curl -sSLk https://raw.githubusercontent.com/argoproj/argo-cd/v3.0.12/manifests/install.yaml -o install.yaml
-        curl -sSLk https://raw.githubusercontent.com/argoproj/argo-cd/v3.0.12/manifests/ha/install.yaml -o install-ha.yaml
-        curl -sSLk https://github.com/argoproj/argo-rollouts/releases/download/v1.8.3/install.yaml -o install.yaml
-        curl -sSLk https://github.com/argoproj/argo-rollouts/releases/download/v1.8.3/dashboard-install.yaml -o dashboard-install.yaml
+        curl -sSLk https://raw.githubusercontent.com/argoproj/argo-cd/v3.3.2/manifests/install.yaml -o install.yaml
+        curl -sSLk https://raw.githubusercontent.com/argoproj/argo-cd/v3.3.2/manifests/ha/install.yaml -o install-ha.yaml
+        curl -sSLk https://github.com/argoproj/argo-rollouts/releases/download/v1.8.4/install.yaml -o install.yaml
+        curl -sSLk https://github.com/argoproj/argo-rollouts/releases/download/v1.8.4/dashboard-install.yaml -o dashboard-install.yaml
         ```
 1. 建立 namespace
     * 純建立

@@ -7,7 +7,7 @@ metadata:
     app.kubernetes.io/name: argocd-dex-server
     app.kubernetes.io/part-of: argocd
     # 這邊的版本改與 argocd 官方 helm 慣用規則相同，統一使用 argocd 的版本號
-    version: v3.0.12
+    version: v3.3.2
     # dex-server version
     # version: v2.41.1
   name: argocd-dex-server
@@ -18,6 +18,6 @@ spec:
       labels:
         app: argocd-dex-server
         # 這邊的版本改與 argocd 官方 helm 慣用規則相同，統一使用 argocd 的版本號
-        version: v3.0.12
+        version: v3.3.2
         # dex-server version
         # version: v2.41.1

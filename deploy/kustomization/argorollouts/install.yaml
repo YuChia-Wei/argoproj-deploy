@@ -16857,7 +16857,7 @@ spec:
         app.kubernetes.io/name: argo-rollouts
     spec:
       containers:
-      - image: quay.io/argoproj/argo-rollouts:v1.8.3
+      - image: quay.io/argoproj/argo-rollouts:v1.8.4
         imagePullPolicy: Always
         livenessProbe:
           failureThreshold: 3

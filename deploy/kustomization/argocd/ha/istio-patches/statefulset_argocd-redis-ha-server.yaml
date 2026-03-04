@@ -7,7 +7,7 @@ metadata:
     app.kubernetes.io/name: argocd-redis-ha
     app.kubernetes.io/part-of: argocd
     # 這邊的版本改與 argocd 官方 helm 慣用規則相同，統一使用 argocd 的版本號
-    version: v3.0.12
+    version: v3.3.2
     # redis version
     # version: v7.2.7-alpine
   name: argocd-redis-ha-server
@@ -17,7 +17,7 @@ spec:
       labels:
         app: argocd-redis-ha
         # 這邊的版本改與 argocd 官方 helm 慣用規則相同，統一使用 argocd 的版本號
-        version: v3.0.12
+        version: v3.3.2
         # redis version
         # version: v7.2.7-alpine
 
